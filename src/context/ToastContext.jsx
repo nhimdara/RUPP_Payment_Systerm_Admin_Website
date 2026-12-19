@@ -31,13 +31,13 @@ export function ToastProvider({ children }) {
       <div className="toast-container" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast ${t.type}`}>
-            {t.type === 'success' && <CheckCircle2 size={18} color="#10b981" />}
+            {t.type === 'success' && <CheckCircle2 size={18} color="#35d58a" />}
             {t.type === 'error' && <AlertCircle size={18} color="#ef4444" />}
-            {t.type === 'info' && <Info size={18} color="#3b82f6" />}
+            {t.type === 'info' && <Info size={18} color="#6db3ef" />}
             <span style={{ flex: 1 }}>{t.message}</span>
             <button
               onClick={() => dismiss(t.id)}
-              style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 2 }}
+              style={{ background: 'none', border: 'none', color: '#9bbaa9', cursor: 'pointer', padding: 2 }}
               aria-label="Close notification"
             >
               <X size={15} />

@@ -64,7 +64,7 @@ function DashboardShell() {
           </div>
         </div>
 
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" aria-label="Main navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
             const showSection = item.section !== lastSection;
@@ -74,6 +74,7 @@ function DashboardShell() {
                 {showSection && <div className="nav-section-label">{item.section}</div>}
                 <button
                   className={`nav-item ${page === item.id ? 'active' : ''}`}
+                  aria-current={page === item.id ? 'page' : undefined}
                   onClick={() => selectPage(item.id)}
                 >
                   <Icon size={17} />
@@ -92,7 +93,7 @@ function DashboardShell() {
             <div style={{ fontSize: 13, fontWeight: 700, color: '#fff', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {user?.username}
             </div>
-            <div style={{ fontSize: 11, color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: 11, color: '#7fa592', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {user?.email}
             </div>
           </div>
@@ -100,7 +101,7 @@ function DashboardShell() {
             className="btn btn-ghost btn-sm"
             onClick={logout}
             title="Sign out"
-            style={{ color: '#cbd5e1', padding: 6 }}
+            style={{ color: '#b4cdbf', padding: 6 }}
           >
             <LogOut size={16} />
           </button>
@@ -117,10 +118,18 @@ function DashboardShell() {
             >
               <Menu size={20} />
             </button>
-            <h1 className="topbar-title">{currentNav.label}</h1>
+            <div>
+              <h1 className="topbar-title">{currentNav.label}</h1>
+              <div className="topbar-sub">{currentNav.section}</div>
+            </div>
           </div>
           <div className="topbar-right">
-            <StatusBadge status={user?.role} />
+            <div className="topbar-user">
+              <StatusBadge status={user?.role} />
+              <div className="user-avatar" aria-hidden="true">
+                {(user?.username || 'A').slice(0, 2).toUpperCase()}
+              </div>
+            </div>
           </div>
         </header>
 
@@ -143,7 +152,7 @@ function RootRouter() {
   if (loading) {
     return (
       <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: 'var(--text-muted)' }}>
-        Connecting to RUPP Payment Backend...
+        Connecting to the payment server…
       </div>
     );
   }

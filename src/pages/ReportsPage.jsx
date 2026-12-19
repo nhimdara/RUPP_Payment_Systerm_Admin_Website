@@ -15,7 +15,7 @@ import { reportsApi, facultiesApi, academicYearsApi } from '../api/services';
 import { useToast } from '../context/ToastContext';
 import { StatCard, StatusBadge, EmptyState, formatMoney, formatDateTime } from '../components/UI';
 
-const CHART_COLORS = ['#8b1e24', '#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2'];
+const CHART_COLORS = ['#0f8a4f', '#1d6fb8', '#e0a100', '#6d4bc3', '#0e9aa7', '#c62828'];
 const STATUS_OPTIONS = ['', 'PENDING', 'VERIFIED', 'CONFIRMED', 'REJECTED', 'REFUNDED', 'CANCELLED'];
 
 function DailyLineChart({ data }) {
@@ -50,8 +50,8 @@ function DailyLineChart({ data }) {
     <svg viewBox={`0 0 ${width} ${height}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
       <defs>
         <linearGradient id="dailyAreaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#8b1e24" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#8b1e24" stopOpacity="0.02" />
+          <stop offset="0%" stopColor="#0f8a4f" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#0f8a4f" stopOpacity="0.02" />
         </linearGradient>
       </defs>
 
@@ -59,8 +59,8 @@ function DailyLineChart({ data }) {
         const y = padY + innerH * (1 - t);
         return (
           <g key={i}>
-            <line x1={padX} y1={y} x2={width - padX} y2={y} stroke="#e2e8f0" strokeDasharray="3 3" />
-            <text x={padX - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#64748b">
+            <line x1={padX} y1={y} x2={width - padX} y2={y} stroke="#e1ebe4" strokeDasharray="3 3" />
+            <text x={padX - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#67796e">
               ${Math.round(maxVal * t)}
             </text>
           </g>
@@ -69,16 +69,16 @@ function DailyLineChart({ data }) {
 
       {points.length > 1 && <path d={areaPath} fill="url(#dailyAreaGrad)" />}
       {points.length > 1 && (
-        <path d={linePath} fill="none" stroke="#8b1e24" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={linePath} fill="none" stroke="#0f8a4f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       )}
 
       {points.map((p, i) => (
         <g key={i}>
-          <circle cx={p.x} cy={p.y} r="4" fill="#ffffff" stroke="#8b1e24" strokeWidth="2.2">
+          <circle cx={p.x} cy={p.y} r="4" fill="#ffffff" stroke="#0f8a4f" strokeWidth="2.2">
             <title>{`${p.raw.date}: ${formatMoney(p.raw.totalRevenue)} (${p.raw.transactionCount ?? 0} txns)`}</title>
           </circle>
           {(data.length <= 10 || i % Math.ceil(data.length / 8) === 0 || i === data.length - 1) && (
-            <text x={p.x} y={height - 4} textAnchor="middle" fontSize="10" fill="#64748b">
+            <text x={p.x} y={height - 4} textAnchor="middle" fontSize="10" fill="#67796e">
               {String(p.raw.date || '').slice(5)}
             </text>
           )}
@@ -128,7 +128,7 @@ function MonthlyBarGraph({ data }) {
                 width: '100%',
                 maxWidth: 34,
                 height: `${pct}%`,
-                background: 'linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%)',
+                background: 'linear-gradient(180deg, #35d58a 0%, #0b7040 100%)',
                 borderRadius: '6px 6px 2px 2px',
               }}
             />
@@ -187,10 +187,10 @@ function FacultyDonutChart({ breakdown }) {
             return seg;
           })}
         </g>
-        <text x="85" y="81" textAnchor="middle" fontSize="11" fill="#64748b" fontWeight="600">
+        <text x="85" y="81" textAnchor="middle" fontSize="11" fill="#67796e" fontWeight="600">
           TOTAL
         </text>
-        <text x="85" y="99" textAnchor="middle" fontSize="14" fill="#0f172a" fontWeight="800">
+        <text x="85" y="99" textAnchor="middle" fontSize="14" fill="#0e1f16" fontWeight="800">
           {formatMoney(total)}
         </text>
       </svg>
@@ -524,7 +524,7 @@ export default function ReportsPage() {
                         <span className="text-muted" style={{ fontWeight: 500 }}>({m.count} txns)</span>
                       </span>
                     </div>
-                    <div style={{ height: 9, background: '#f1f5f9', borderRadius: 999, overflow: 'hidden' }}>
+                    <div style={{ height: 9, background: '#e8f6ee', borderRadius: 999, overflow: 'hidden' }}>
                       <div
                         style={{
                           width: `${pct}%`,

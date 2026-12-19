@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { X } from 'lucide-react';
 
 export function formatMoney(amount) {
@@ -35,34 +36,34 @@ export function formatDate(value) {
 
 export function StatusBadge({ status }) {
   const map = {
-    CONFIRMED: { cls: 'badge-success', label: 'CONFIRMED' },
-    COMPLETED: { cls: 'badge-success', label: 'COMPLETED' },
-    PAID: { cls: 'badge-success', label: 'PAID' },
-    UP: { cls: 'badge-success', label: 'UP' },
-    CONNECTED: { cls: 'badge-success', label: 'CONNECTED' },
-    VERIFIED: { cls: 'badge-info', label: 'VERIFIED' },
-    PENDING: { cls: 'badge-warning', label: 'PENDING' },
-    PARTIAL: { cls: 'badge-warning', label: 'PARTIAL' },
-    REJECTED: { cls: 'badge-danger', label: 'REJECTED' },
-    FAILED: { cls: 'badge-danger', label: 'FAILED' },
-    UNPAID: { cls: 'badge-danger', label: 'UNPAID' },
-    REFUNDED: { cls: 'badge-purple', label: 'REFUNDED' },
-    CANCELLED: { cls: 'badge-neutral', label: 'CANCELLED' },
-    ROLE_ADMIN: { cls: 'badge-danger', label: 'ADMIN' },
-    ROLE_FINANCE_STAFF: { cls: 'badge-info', label: 'FINANCE STAFF' },
-    ROLE_STUDENT: { cls: 'badge-neutral', label: 'STUDENT' },
+    CONFIRMED: { cls: 'badge-success', label: 'Confirmed' },
+    COMPLETED: { cls: 'badge-success', label: 'Completed' },
+    PAID: { cls: 'badge-success', label: 'Paid' },
+    UP: { cls: 'badge-success', label: 'Up' },
+    CONNECTED: { cls: 'badge-success', label: 'Connected' },
+    VERIFIED: { cls: 'badge-info', label: 'Verified' },
+    PENDING: { cls: 'badge-warning', label: 'Pending' },
+    PARTIAL: { cls: 'badge-warning', label: 'Partial' },
+    REJECTED: { cls: 'badge-danger', label: 'Rejected' },
+    FAILED: { cls: 'badge-danger', label: 'Failed' },
+    UNPAID: { cls: 'badge-danger', label: 'Unpaid' },
+    REFUNDED: { cls: 'badge-purple', label: 'Refunded' },
+    CANCELLED: { cls: 'badge-neutral', label: 'Cancelled' },
+    ROLE_ADMIN: { cls: 'badge-danger', label: 'Admin' },
+    ROLE_FINANCE_STAFF: { cls: 'badge-info', label: 'Finance staff' },
+    ROLE_STUDENT: { cls: 'badge-neutral', label: 'Student' },
   };
-  const cfg = map[status] || { cls: 'badge-neutral', label: status || 'UNKNOWN' };
+  const cfg = map[status] || { cls: 'badge-neutral', label: status || 'Unknown' };
   return <span className={`badge ${cfg.cls}`}>{cfg.label}</span>;
 }
 
 export function StatCard({ label, value, hint, icon: Icon, tone = 'brand' }) {
   const tones = {
-    brand: { bg: '#fef2f2', color: '#8b1e24' },
-    success: { bg: '#ecfdf5', color: '#059669' },
-    warning: { bg: '#fffbeb', color: '#d97706' },
-    info: { bg: '#eff6ff', color: '#2563eb' },
-    purple: { bg: '#f5f3ff', color: '#7c3aed' },
+    brand: { bg: '#e8f6ee', color: '#0f8a4f' },
+    success: { bg: '#e8f6ee', color: '#0f8a4f' },
+    warning: { bg: '#fff6e5', color: '#b45f06' },
+    info: { bg: '#e9f3fc', color: '#1d6fb8' },
+    purple: { bg: '#f1edfc', color: '#6d4bc3' },
   };
   const t = tones[tone] || tones.brand;
 
@@ -83,10 +84,17 @@ export function StatCard({ label, value, hint, icon: Icon, tone = 'brand' }) {
 }
 
 export function Modal({ open, onClose, title, children, footer, wide = false }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose?.();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
   if (!open) return null;
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className={`modal-card ${wide ? 'wide' : ''}`} onClick={(e) => e.stopPropagation()}>
+      <div className={`modal-card ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h3 className="modal-title">{title}</h3>
           <button className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close modal">
@@ -109,11 +117,11 @@ export function EmptyState({ icon: Icon, title, description, action }) {
             width: 48,
             height: 48,
             borderRadius: 12,
-            background: 'var(--surface-muted)',
+            background: 'var(--brand-soft)',
             display: 'inline-grid',
             placeItems: 'center',
             marginBottom: 12,
-            color: 'var(--text-secondary)',
+            color: 'var(--brand)',
           }}
         >
           <Icon size={22} />

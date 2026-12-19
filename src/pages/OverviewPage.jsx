@@ -52,7 +52,7 @@ function RevenueBarChart({ items, labelKey, valueKey }) {
                 width: '100%',
                 maxWidth: 38,
                 height: `${pct}%`,
-                background: 'linear-gradient(180deg, #a8242b 0%, #6f151a 100%)',
+                background: 'linear-gradient(180deg, #35d58a 0%, #0b7040 100%)',
                 borderRadius: '6px 6px 2px 2px',
                 transition: 'height 0.25s ease',
               }}
@@ -245,7 +245,7 @@ export default function OverviewPage({ onNavigate }) {
                         </span>
                       </span>
                     </div>
-                    <div style={{ height: 8, background: '#f1f5f9', borderRadius: 999, overflow: 'hidden' }}>
+                    <div style={{ height: 8, background: '#e8f6ee', borderRadius: 999, overflow: 'hidden' }}>
                       <div
                         style={{
                           width: `${pct}%`,
