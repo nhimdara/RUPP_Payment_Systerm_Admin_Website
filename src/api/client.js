@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL || 'https://rupp-payment-systerm-backend-1.onrender.com'
+).replace(/\/+$/, '');
 
 const STORAGE_KEYS = {
   ACCESS_TOKEN: 'rupp_access_token',

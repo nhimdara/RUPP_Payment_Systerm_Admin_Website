@@ -11,9 +11,9 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8081',
+        target: 'https://rupp-payment-systerm-backend-1.onrender.com',
         changeOrigin: true,
-        secure: false,
+        secure: true,
       },
     },
   },
