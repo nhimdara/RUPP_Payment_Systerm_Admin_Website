@@ -57,7 +57,7 @@ function DashboardShell() {
 
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <div className="brand-mark">RUPP</div>
+          <img src="/rupp-logo.png" alt="RUPP Logo" className="brand-logo" />
           <div>
             <div className="sidebar-title">RUPP Payment</div>
             <div className="sidebar-subtitle">Admin &amp; Finance Portal</div>

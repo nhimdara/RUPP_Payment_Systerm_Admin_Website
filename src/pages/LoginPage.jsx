@@ -36,8 +36,11 @@ export default function LoginPage() {
     <div className="login-page">
       <section className="login-hero">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div className="brand-mark">RUPP</div>
-          <div style={{ fontWeight: 700, fontSize: 15 }}>Royal University of Phnom Penh</div>
+          <img src="/rupp-logo.png" alt="RUPP Logo" className="brand-logo" />
+          <div>
+            <div style={{ fontWeight: 800, fontSize: 16, color: '#fff' }}>Royal University of Phnom Penh</div>
+            <div style={{ fontSize: 12, color: '#9bc4b0' }}>Official Tuition &amp; Fee System</div>
+          </div>
         </div>
         <div>
           <h2>Every payment, verified and on record.</h2>

@@ -171,8 +171,8 @@ export default function AddStudentPaymentModal({
       }
     >
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <div className="form-group">
-          <label className="label">Student</label>
+        <div className="form-field">
+          <label className="form-label">Student</label>
           <select
             className="select"
             value={form.studentId}
@@ -228,8 +228,8 @@ export default function AddStudentPaymentModal({
           </div>
         )}
 
-        <div className="form-group">
-          <label className="label">Tuition Fee Structure</label>
+        <div className="form-field">
+          <label className="form-label">Tuition Fee Structure</label>
           <select
             className="select"
             value={form.feeStructureId}
@@ -254,9 +254,9 @@ export default function AddStudentPaymentModal({
           </select>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-          <div className="form-group">
-            <label className="label">Payment Method</label>
+        <div className="form-grid">
+          <div className="form-field">
+            <label className="form-label">Payment Method</label>
             <select
               className="select"
               value={form.paymentMethod}
@@ -271,8 +271,8 @@ export default function AddStudentPaymentModal({
             </select>
           </div>
 
-          <div className="form-group">
-            <label className="label">Amount (USD)</label>
+          <div className="form-field">
+            <label className="form-label">Amount (USD)</label>
             <input
               type="number"
               step="0.01"
@@ -287,8 +287,8 @@ export default function AddStudentPaymentModal({
           </div>
         </div>
 
-        <div className="form-group">
-          <label className="label">Transaction Reference (optional — auto-generated if empty)</label>
+        <div className="form-field">
+          <label className="form-label">Transaction Reference (optional — auto-generated if empty)</label>
           <div style={{ display: 'flex', gap: 8 }}>
             <input
               className="input mono"
@@ -309,8 +309,8 @@ export default function AddStudentPaymentModal({
           </div>
         </div>
 
-        <div className="form-group">
-          <label className="label">Remarks (optional)</label>
+        <div className="form-field">
+          <label className="form-label">Remarks (optional)</label>
           <input
             className="input"
             placeholder="e.g. Paid at RUPP Finance Counter"
