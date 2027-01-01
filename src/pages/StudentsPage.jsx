@@ -28,7 +28,7 @@ const emptyCreateForm = {
   lastName: '',
   username: '',
   emailLocal: '',
-  emailDomain: '@gmail.com',
+  emailDomain: '@rupp.edu.kh',
   password: '',
   facultyId: '',
   academicYearId: '',
@@ -545,8 +545,8 @@ export default function StudentsPage() {
                   value={createForm.emailDomain}
                   onChange={(e) => setCreateForm((f) => ({ ...f, emailDomain: e.target.value }))}
                 >
-                  <option value="@gmail.com">@gmail.com</option>
                   <option value="@rupp.edu.kh">@rupp.edu.kh</option>
+                  <option value="@gmail.com">@gmail.com</option>
                 </select>
               )}
             </div>
