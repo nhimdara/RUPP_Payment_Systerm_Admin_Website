@@ -113,12 +113,12 @@ export default function StudentsPage() {
 
   const filteredMajorsForCreate = useMemo(() => {
     if (!createForm.facultyId) return majors;
-    return majors.filter((m) => String(m.facultyId) === String(createForm.facultyId));
+    return majors.filter((m) => String(m.faculty?.id ?? m.facultyId ?? '') === String(createForm.facultyId));
   }, [majors, createForm.facultyId]);
 
   const filteredMajorsForEdit = useMemo(() => {
     if (!editForm.facultyId) return majors;
-    return majors.filter((m) => String(m.facultyId) === String(editForm.facultyId));
+    return majors.filter((m) => String(m.faculty?.id ?? m.facultyId ?? '') === String(editForm.facultyId));
   }, [majors, editForm.facultyId]);
 
   function suggestUsername(first, last) {
