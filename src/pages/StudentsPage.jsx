@@ -9,6 +9,7 @@ import {
   RefreshCw,
   Copy,
   KeyRound,
+  CreditCard,
 } from 'lucide-react';
 import {
   studentsApi,
@@ -20,6 +21,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Modal, StatusBadge, EmptyState, formatMoney, formatDate } from '../components/UI';
+import AddStudentPaymentModal from '../components/AddStudentPaymentModal';
 
 const emptyCreateForm = {
   firstName: '',
@@ -68,6 +70,9 @@ export default function StudentsPage() {
   // Tuition inspector modal
   const [tuitionInfo, setTuitionInfo] = useState(null);
   const [tuitionLoading, setTuitionLoading] = useState(false);
+
+  // Add payment for student modal
+  const [paymentStudentId, setPaymentStudentId] = useState(null);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
@@ -416,6 +421,13 @@ export default function StudentsPage() {
                     <td>{s.academicYearLabel || '—'}</td>
                     <td>
                       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 6 }}>
+                        <button
+                          className="btn btn-primary btn-sm"
+                          onClick={() => setPaymentStudentId(s.id)}
+                          title="Make / add payment for this student"
+                        >
+                          <CreditCard size={14} /> Pay
+                        </button>
                         <button
                           className="btn btn-secondary btn-sm"
                           onClick={() => inspectTuition(s)}
@@ -766,6 +778,12 @@ export default function StudentsPage() {
           </div>
         )}
       </Modal>
+      <AddStudentPaymentModal
+        open={Boolean(paymentStudentId)}
+        initialStudentId={paymentStudentId || ''}
+        onClose={() => setPaymentStudentId(null)}
+        onCreated={loadAll}
+      />
     </>
   );
 }

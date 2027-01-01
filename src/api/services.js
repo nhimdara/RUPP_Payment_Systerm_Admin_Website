@@ -32,6 +32,7 @@ export const reportsApi = {
 export const paymentsApi = {
   search: (params) => api.get(`/api/v1/payments/search${toQuery(params)}`),
   getById: (id) => api.get(`/api/v1/payments/${id}`),
+  createForStudent: (payload) => api.post('/api/v1/payments/for-student', payload),
   updateStatus: (id, status, remarks) =>
     api.patch(`/api/v1/payments/${id}/status`, { status, remarks }),
   confirm: (id, note) =>

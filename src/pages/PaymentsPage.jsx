@@ -9,11 +9,13 @@ import {
   RefreshCw,
   RotateCcw,
   Eye,
+  PlusCircle,
 } from 'lucide-react';
 import { paymentsApi, facultiesApi } from '../api/services';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Modal, StatusBadge, EmptyState, formatMoney, formatDateTime } from '../components/UI';
+import AddStudentPaymentModal from '../components/AddStudentPaymentModal';
 
 const STATUS_OPTIONS = ['', 'PENDING', 'VERIFIED', 'CONFIRMED', 'REJECTED', 'REFUNDED', 'CANCELLED'];
 
@@ -38,6 +40,7 @@ export default function PaymentsPage() {
   const [auditLogs, setAuditLogs] = useState([]);
   const [rejectTarget, setRejectTarget] = useState(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [addPaymentOpen, setAddPaymentOpen] = useState(false);
 
   const loadFaculties = useCallback(async () => {
     try {
@@ -133,10 +136,16 @@ export default function PaymentsPage() {
             Verify OTP-checked payments, confirm tuition &amp; service receipts, reject invalid slips, or issue refunds
           </p>
         </div>
-        <button className="btn btn-secondary btn-sm" onClick={() => fetchPayments(pageInfo.page)} disabled={loading}>
-          <RefreshCw size={14} />
-          Refresh
-        </button>
+        <div className="filter-row">
+          <button className="btn btn-secondary btn-sm" onClick={() => fetchPayments(pageInfo.page)} disabled={loading}>
+            <RefreshCw size={14} />
+            Refresh
+          </button>
+          <button className="btn btn-primary btn-sm" onClick={() => setAddPaymentOpen(true)}>
+            <PlusCircle size={15} />
+            Add Payment
+          </button>
+        </div>
       </div>
 
       <div className="card">
@@ -478,6 +487,12 @@ export default function PaymentsPage() {
           </div>
         )}
       </Modal>
+
+      <AddStudentPaymentModal
+        open={addPaymentOpen}
+        onClose={() => setAddPaymentOpen(false)}
+        onCreated={() => fetchPayments(0)}
+      />
     </>
   );
 }
