@@ -23,11 +23,11 @@ export default function AddStudentPaymentModal({
   const [form, setForm] = useState({
     studentId: initialStudentId ? String(initialStudentId) : '',
     feeStructureId: '',
-    paymentMethod: 'CASH',
+    paymentMethod: 'ABA',
     transactionRef: '',
     amount: '',
     remarks: '',
-    confirmImmediately: true,
+    confirmImmediately: false,
   });
 
   useEffect(() => {
@@ -39,7 +39,7 @@ export default function AddStudentPaymentModal({
       transactionRef: '',
       amount: '',
       remarks: '',
-      confirmImmediately: true,
+      confirmImmediately: false,
     }));
     setTuitionInfo(null);
 
@@ -153,7 +153,7 @@ export default function AddStudentPaymentModal({
     <Modal
       open={open}
       onClose={() => !submitting && onClose?.()}
-      title="Make / Add Payment for Student"
+      title="Add Payment for Student (Student Pays)"
       footer={
         <>
           <button className="btn btn-secondary" onClick={onClose} disabled={submitting}>
@@ -165,7 +165,7 @@ export default function AddStudentPaymentModal({
             disabled={submitting || loadingMeta}
           >
             <CreditCard size={15} />
-            {submitting ? 'Processing...' : 'Submit Payment & Notify Student'}
+            {submitting ? 'Sending...' : 'Add Payment & Notify Student'}
           </button>
         </>
       }
@@ -336,7 +336,7 @@ export default function AddStudentPaymentModal({
             onChange={(e) => setForm((f) => ({ ...f, confirmImmediately: e.target.checked }))}
             disabled={submitting}
           />
-          <span>Confirm immediately &amp; generate receipt (sends phone notification to student)</span>
+          <span>Already paid in person (leave unchecked so the student pays on their phone)</span>
         </label>
       </form>
     </Modal>
