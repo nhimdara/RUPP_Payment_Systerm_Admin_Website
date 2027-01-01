@@ -118,10 +118,18 @@ export async function apiRequest(path, options = {}, _retried = false) {
     headers.set('Idempotency-Key', newIdempotencyKey());
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
-  });
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new ApiError(
+      `Cannot reach the payment server (${API_BASE}). If the server is waking up or redeploying, please wait a few seconds and try again.`,
+      0
+    );
+  }
 
   if (res.status === 401 && !options.skipAuth && !_retried) {
     const newToken = await refreshAccessToken();
